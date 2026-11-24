@@ -1,0 +1,7 @@
+P03. Shadow Removal for Natural Images [Challenging]
+Remove cast shadows while preserving texture and illumination consistency, a long-running NTIRE track. Compare
+a direct regression network against a method that predicts an illumination map.
+Expected outcome: Shadow-region RMSE and all-region RMSE on the ISTD test set against ground truth
+shadow-free images; side-by-side qualitative panel of at least 12 scenes including failure cases.
+Starting point: ISTD / ISTD+ dataset; ST-CGAN or DHAN as the published baseline to reproduce first.
+Learn more: https://github.com/DeepInsight-PCALab/ST-CGAN
