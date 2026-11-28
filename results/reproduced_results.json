@@ -1,0 +1,92 @@
+{
+    "gate4_passed": true,
+    "controls_passed": true,
+    "benchmarks_passed": true,
+    "verification_checks": {
+        "unprocessed_floor_verified": true,
+        "models_beat_floor": true,
+        "illum_beats_direct_srmse_and_ssim": true,
+        "zero_non_shadow_drift": true,
+        "boundary_loss_reduces_penumbra_halo": true,
+        "matches_stcgan_benchmark_within_tolerance": true
+    },
+    "n_images_evaluated": 540,
+    "seed": 42,
+    "arms": {
+        "A": {
+            "S-RMSE": 32.97440280026649,
+            "NS-RMSE": 6.7082493544874024,
+            "All-RMSE": 10.852200303174532,
+            "Penumbra-RMSE": 18.3275051690776,
+            "Umbra-RMSE": 34.019381414572955,
+            "SSIM": 0.7401134959506603,
+            "dE00": 21.944664775874603
+        },
+        "B": {
+            "S-RMSE": 15.2812529356595,
+            "NS-RMSE": 6.7082493544874024,
+            "All-RMSE": 8.060792519844005,
+            "Penumbra-RMSE": 12.292636414623408,
+            "Umbra-RMSE": 14.431892720929085,
+            "SSIM": 0.8375717322124718,
+            "dE00": 8.6799130885851
+        },
+        "D": {
+            "S-RMSE": 11.180716076669139,
+            "NS-RMSE": 6.7082493544874024,
+            "All-RMSE": 7.413860199052652,
+            "Penumbra-RMSE": 9.192657007484373,
+            "Umbra-RMSE": 11.055358210611205,
+            "SSIM": 0.8737185031687179,
+            "dE00": 6.688482823319717
+        },
+        "E": {
+            "S-RMSE": 10.452528035833915,
+            "NS-RMSE": 6.7082493544874024,
+            "All-RMSE": 7.298975637486723,
+            "Penumbra-RMSE": 8.754529255702199,
+            "Umbra-RMSE": 10.378920353614225,
+            "SSIM": 0.870451761167501,
+            "dE00": 6.373550729631931
+        }
+    },
+    "arm_a_per_image_mean": {
+        "S-RMSE": 33.29349953831047,
+        "All-RMSE": 10.852200303174532
+    },
+    "published_benchmarks": {
+        "Unprocessed Floor (Lit.)": {
+            "S-RMSE": 32.12,
+            "NS-RMSE": 6.76,
+            "All-RMSE": 10.97,
+            "Penumbra-RMSE": 16.89,
+            "Umbra-RMSE": 34.08,
+            "SSIM": 0.74,
+            "dE00": null
+        },
+        "ST-CGAN (CVPR 2018)": {
+            "S-RMSE": 10.33,
+            "NS-RMSE": 6.93,
+            "All-RMSE": 7.47,
+            "Penumbra-RMSE": 9.85,
+            "Umbra-RMSE": 10.42,
+            "SSIM": 0.885,
+            "dE00": null
+        },
+        "DHAN (CVPR 2020)": {
+            "S-RMSE": 8.14,
+            "NS-RMSE": 6.04,
+            "All-RMSE": 6.37,
+            "Penumbra-RMSE": null,
+            "Umbra-RMSE": null,
+            "SSIM": null,
+            "dE00": null
+        }
+    },
+    "generated_figures": [
+        "figures\\panel_12_scenes.png",
+        "figures\\texture_zoom.png",
+        "figures\\failure_analysis.png",
+        "results\\failure_analysis_metrics.json"
+    ]
+}

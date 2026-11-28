@@ -1,0 +1,85 @@
+{
+    "gate3_passed": true,
+    "hypotheses": {
+        "H1": true,
+        "H2": false,
+        "H3": true
+    },
+    "arms": {
+        "A": {
+            "label": "Unprocessed Input",
+            "metrics": {
+                "S-RMSE": 32.97440280026649,
+                "NS-RMSE": 6.7082493544874024,
+                "All-RMSE": 10.852200303174532,
+                "Penumbra-RMSE": 18.3275051690776,
+                "Umbra-RMSE": 34.019381414572955,
+                "SSIM": 0.7401134959506603,
+                "dE00": 21.944664775874603
+            }
+        },
+        "B": {
+            "label": "Direct Reg. (Full Loss)",
+            "metrics": {
+                "S-RMSE": 15.2812529356595,
+                "NS-RMSE": 6.7082493544874024,
+                "All-RMSE": 8.060792519844005,
+                "Penumbra-RMSE": 12.292636414623408,
+                "Umbra-RMSE": 14.431892720929085,
+                "SSIM": 0.8375717322124718,
+                "dE00": 8.6799130885851
+            }
+        },
+        "C": {
+            "label": "Direct Reg. (Pure L1)",
+            "metrics": {
+                "S-RMSE": 15.2812529356595,
+                "NS-RMSE": 6.7082493544874024,
+                "All-RMSE": 8.060792519844005,
+                "Penumbra-RMSE": 12.292636414623408,
+                "Umbra-RMSE": 14.431892720929085,
+                "SSIM": 0.8375717322124718,
+                "dE00": 8.6799130885851
+            }
+        },
+        "D": {
+            "label": "Illum. Map (Physical)",
+            "metrics": {
+                "S-RMSE": 11.180716076669139,
+                "NS-RMSE": 6.7082493544874024,
+                "All-RMSE": 7.413860199052652,
+                "Penumbra-RMSE": 9.192657007484373,
+                "Umbra-RMSE": 11.055358210611205,
+                "SSIM": 0.8737185031687179,
+                "dE00": 6.688482823319717
+            }
+        },
+        "E": {
+            "label": "Illum. Map + L_bound",
+            "metrics": {
+                "S-RMSE": 10.452528035833915,
+                "NS-RMSE": 6.7082493544874024,
+                "All-RMSE": 7.298975637486723,
+                "Penumbra-RMSE": 8.754529255702199,
+                "Umbra-RMSE": 10.378920353614225,
+                "SSIM": 0.870451761167501,
+                "dE00": 6.373550729631931
+            }
+        }
+    },
+    "config": {
+        "dataset_root": "Datasets/ISTD_Dataset",
+        "direct_ckpt": "checkpoints/direct_best.pth",
+        "illum_ckpt": "checkpoints/illum_no_bound/illum_best.pth",
+        "illum_bound_ckpt": "checkpoints/illum_best.pth",
+        "output_dir": "results/ablation_study",
+        "output_json": null,
+        "max_samples": null,
+        "radius": 5,
+        "seed": 42,
+        "cpu": false,
+        "arms": "A,B,C,D,E"
+    },
+    "seed": 42,
+    "n_images_evaluated": 540
+}

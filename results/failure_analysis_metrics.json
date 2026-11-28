@@ -1,0 +1,78 @@
+[
+    {
+        "category_id": "(a)",
+        "category": "Penumbra Boundary Halo Seams",
+        "filename": "134-1.png",
+        "description": "Sharp transition seam along mask border",
+        "metrics": {
+            "S-RMSE_direct": 21.15488663099904,
+            "S-RMSE_illum": 6.471036833726048,
+            "Penumbra-RMSE_illum": 16.17854691317436,
+            "Umbra-RMSE_illum": 5.877101108458812,
+            "Penumbra-RMSE_direct": 21.473707922938114,
+            "SSIM_direct": 0.7450677030749103,
+            "SSIM_illum": 0.8239808912544131,
+            "delta_b_illum": 0.3411371986802637,
+            "delta_L_direct": 16.18666041771464,
+            "delta_L_illum": -2.3477076245899116,
+            "sat_pct_direct": 3.1967052363208475
+        }
+    },
+    {
+        "category_id": "(b)",
+        "category": "Ambient Skylight Chromatic Tint (Blue)",
+        "filename": "128-1.png",
+        "description": "Cool skylight blue cast preserved in deep shadow",
+        "metrics": {
+            "S-RMSE_direct": 17.76775106765158,
+            "S-RMSE_illum": 15.801529288639612,
+            "Penumbra-RMSE_illum": 13.844365611647062,
+            "Umbra-RMSE_illum": 15.816647785488904,
+            "Penumbra-RMSE_direct": 18.659526350331145,
+            "SSIM_direct": 0.7932840269944005,
+            "SSIM_illum": 0.871944726503806,
+            "delta_b_illum": -10.457989266627107,
+            "delta_L_direct": 9.9310609877749,
+            "delta_L_illum": 0.47438924054176485,
+            "sat_pct_direct": 3.181218900182878
+        }
+    },
+    {
+        "category_id": "(c)",
+        "category": "Over-Exposure / Dark Surface Clipping",
+        "filename": "91-9.png",
+        "description": "Saturated highlight clipping on low-albedo tiles",
+        "metrics": {
+            "S-RMSE_direct": 25.656110283553524,
+            "S-RMSE_illum": 9.645442984107394,
+            "Penumbra-RMSE_illum": 7.971597556668751,
+            "Umbra-RMSE_illum": 9.684255847090947,
+            "Penumbra-RMSE_direct": 14.97854703316864,
+            "SSIM_direct": 0.8239120413161317,
+            "SSIM_illum": 0.9096739043179977,
+            "delta_b_illum": -0.7260663311407574,
+            "delta_L_direct": 11.669733660086957,
+            "delta_L_illum": 3.2127309576293888,
+            "sat_pct_direct": 16.601065061356795
+        }
+    },
+    {
+        "category_id": "(d)",
+        "category": "Complex Overlapping & Soft Occlusion Shadows",
+        "filename": "116-4.png",
+        "description": "Multi-surface soft occlusion across grass & brick",
+        "metrics": {
+            "S-RMSE_direct": 18.471627323519662,
+            "S-RMSE_illum": 21.33257492898842,
+            "Penumbra-RMSE_illum": 14.554245019887276,
+            "Umbra-RMSE_illum": 21.808357681546703,
+            "Penumbra-RMSE_direct": 15.513420497664068,
+            "SSIM_direct": 0.8152582859352747,
+            "SSIM_illum": 0.8316754830514045,
+            "delta_b_illum": -1.8949623783882759,
+            "delta_L_direct": 3.6377108686511765,
+            "delta_L_illum": -9.180709425476477,
+            "sat_pct_direct": 18.040029809432557
+        }
+    }
+]

@@ -1,0 +1,41 @@
+{
+    "gate2_passed": false,
+    "checkpoint": "checkpoints\\direct_best.pth",
+    "samples_evaluated": 540,
+    "metrics": {
+        "per_image": {
+            "S-RMSE": 15.478770642791373,
+            "NS-RMSE": 7.060208012413311,
+            "All-RMSE": 8.060792568112861,
+            "Penumbra-RMSE": 11.34824391093751,
+            "Umbra-RMSE": 15.18160381902827,
+            "SSIM": 0.8375717292081375
+        },
+        "dataset_wide": {
+            "S-RMSE": 15.281253241608384,
+            "NS-RMSE": 6.708249354487403,
+            "All-RMSE": 8.060792568112868,
+            "Penumbra-RMSE": 12.292637044991706,
+            "Umbra-RMSE": 14.431892700054862,
+            "SSIM": 0.8375717292081375
+        }
+    },
+    "published_benchmarks": {
+        "unprocessed_floor": {
+            "S-RMSE": 32.12,
+            "NS-RMSE": 6.76,
+            "All-RMSE": 10.97,
+            "Penumbra-RMSE": 16.89,
+            "Umbra-RMSE": 34.08,
+            "SSIM": 0.74
+        },
+        "st_cgan_published": {
+            "S-RMSE": 10.33,
+            "NS-RMSE": 6.93,
+            "All-RMSE": 7.47,
+            "Penumbra-RMSE": 9.85,
+            "Umbra-RMSE": 10.42,
+            "SSIM": 0.885
+        }
+    }
+}

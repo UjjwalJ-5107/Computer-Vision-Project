@@ -1,0 +1,22 @@
+# Datasets and raw archives (never push to GitHub)
+Datasets/
+*.rar
+*.zip
+
+# Model checkpoints (>100 MB / binary weights)
+checkpoints/
+*.pth
+*.pt
+
+# Large generated image dumps (keep JSON logs and summary figures/)
+results/direct_regression/images/
+results/test_smoke/
+
+# Local submission prep & Python caches
+Submission_Prep/
+__pycache__/
+*.py[cod]
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
