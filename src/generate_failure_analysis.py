@@ -26,7 +26,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import cv2
 import matplotlib
@@ -240,6 +240,7 @@ def generate_failure_analysis(
     results_dir: str = "results",
     dpi: int = 300,
     force_cpu: bool = False,
+    failure_cases: Optional[List[Dict[str, str]]] = None,
 ) -> Tuple[Path, Path]:
     """Generates the 4-category failure analysis figure and diagnostic JSON."""
     _configure_matplotlib()
@@ -249,9 +250,10 @@ def generate_failure_analysis(
     direct_model = build_direct_model(checkpoint_path=direct_ckpt, device=device)
     illum_model = build_illum_model(checkpoint_path=illum_ckpt, device=device)
 
+    cases = failure_cases if failure_cases is not None else FAILURE_CASES
     evaluated = [
         _evaluate_failure_case(dataset, case, direct_model, illum_model, device)
-        for case in FAILURE_CASES
+        for case in cases
     ]
 
     n_rows = len(evaluated)

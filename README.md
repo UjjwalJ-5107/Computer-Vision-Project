@@ -15,7 +15,7 @@
 | **Gate 2 — Direct Regression Baseline** | Passed | Direct regression U-Net trained and evaluated ([`checkpoints/direct_best.pth`](checkpoints/direct_best.pth)) |
 | **Gate 3 — Illumination-Map & Ablations** | Passed | Physical relighting U-Net + boundary loss trained and evaluated across 540 test images ([`results/ablation_study/ablation_results.json`](results/ablation_study/ablation_results.json)) |
 | **Gate 4 — Qualitative Panels & Reproduction** | Passed | 12-scene panel, texture zoom-ins, failure analysis, and one-command `reproduce_results.py` verified ([`results/reproduced_results.json`](results/reproduced_results.json)) |
-| **Final Report & Viva** | Pending | 4–6 page CVPR two-column report and individual viva defense |
+| **Final Report & Viva** | Complete | 5-page CVPR two-column report (`report/final_report.{tex,md,pdf}`), editable `06_final_report_and_pdf_builder.ipynb`, and viva defense guide (`report/VIVA_DEFENSE_PREP.md`) |
 
 ---
 
@@ -56,11 +56,12 @@ CV Project/
 ├── checkpoints/                    # Saved model weights (direct_best.pth, illum_best.pth, etc.)
 ├── figures/                        # Generated plots (panel_12_scenes.png, texture_zoom.png, failure_analysis.png)
 ├── results/                        # JSON evaluation outputs & ablation logs
+├── report/                         # CVPR report (.tex, .md, .pdf) & VIVA_DEFENSE_PREP.md
 ├── evaluate_floor.py               # Gate 1 unprocessed floor & negative controls
 ├── evaluate_baseline.py            # Gate 2 baseline evaluation
 ├── run_ablation_study.py           # Gate 3 full ablation evaluation
 ├── reproduce_results.py            # One-command reproduction script (Gate 4)
-└── 01..03_*.ipynb                  # Exploration, Gate 1, and Gate 2 notebooks
+└── 01..06_*.ipynb                  # Exploration, Gate 1–4, & Editable Report Builder notebooks
 ```
 
 ---

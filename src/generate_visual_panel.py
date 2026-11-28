@@ -196,10 +196,12 @@ def generate_12_scene_panel(
     device: torch.device,
     output_path: Path,
     dpi: int = 300,
+    scenes: Optional[List[Tuple[str, str]]] = None,
 ) -> Path:
     """Generates and saves the 12-scene qualitative comparison panel."""
     _configure_matplotlib()
-    n_rows = len(PANEL_SCENES)
+    scene_list = scenes if scenes is not None else PANEL_SCENES
+    n_rows = len(scene_list)
     n_cols = 6
     col_titles = [
         "Shadow Input",
@@ -226,7 +228,7 @@ def generate_12_scene_panel(
     err_vmax = 45.0
     im_heat = None
 
-    for row_idx, (fname, label) in enumerate(PANEL_SCENES):
+    for row_idx, (fname, label) in enumerate(scene_list):
         res = _predict_pair(dataset, fname, direct_model, illum_model, device)
         panels = [
             res["shadow"],
@@ -319,16 +321,19 @@ def generate_texture_zoom_figure(
     device: torch.device,
     output_path: Path,
     dpi: int = 300,
+    scenes: Optional[List[Tuple[str, str]]] = None,
+    patch_size: int = 72,
 ) -> Path:
     """
     Generates high-magnification zoomed patches comparing high-frequency texture
     preservation between Direct Regression and Illumination Mapping.
     """
     _configure_matplotlib()
-    n_rows = len(TEXTURE_ZOOM_SCENES)
+    scene_list = scenes if scenes is not None else TEXTURE_ZOOM_SCENES
+    n_rows = len(scene_list)
     n_cols = 4
     col_titles = [
-        "Shadow Input\n(72×72 ROI Highlighted)",
+        f"Shadow Input\n({patch_size}×{patch_size} ROI Highlighted)",
         "Ground Truth\n(Zoomed Patch)",
         "Direct Regression\n(Zoomed Patch)",
         "Illumination Map\n(Zoomed Patch)",
@@ -340,10 +345,10 @@ def generate_texture_zoom_figure(
         gridspec_kw={"wspace": 0.08, "hspace": 0.24},
     )
 
-    for row_idx, (fname, surface_label) in enumerate(TEXTURE_ZOOM_SCENES):
+    for row_idx, (fname, surface_label) in enumerate(scene_list):
         res = _predict_pair(dataset, fname, direct_model, illum_model, device)
         y0, x0, ps = _find_best_texture_patch(
-            res["gt"], res["mask"], res["err_direct"], res["err_illum"], patch_size=72
+            res["gt"], res["mask"], res["err_direct"], res["err_illum"], patch_size=patch_size
         )
 
         crop_gt = res["gt"][y0 : y0 + ps, x0 : x0 + ps]
@@ -403,7 +408,7 @@ def generate_texture_zoom_figure(
     )
     fig.text(
         0.57, 0.925,
-        "Magnified 72×72 patches inside cast shadows (HF = High-Frequency Laplacian energy relative to Ground Truth)",
+        f"Magnified {patch_size}×{patch_size} patches inside cast shadows (HF = High-Frequency Laplacian energy relative to Ground Truth)",
         ha="center", va="center", fontsize=9.2, color="#4B5563",
     )
 
