@@ -357,6 +357,7 @@ def main() -> None:
     print("=" * 88)
     print("  P03 SHADOW REMOVAL — ONE-COMMAND FULL REPRODUCTION (GATE 4)")
     print("=" * 88)
+    print(f"  Seed          : {args.seed}  [fixed across Python random / NumPy / PyTorch / CUDA]")
 
     direct_ckpt, illum_nb_ckpt, illum_bound_ckpt = verify_environment_and_assets(
         Path(args.dataset_root),

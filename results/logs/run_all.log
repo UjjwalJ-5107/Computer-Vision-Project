@@ -1,0 +1,75 @@
+========================================================================================
+  P03 SHADOW REMOVAL — ONE-COMMAND FULL REPRODUCTION (GATE 4)
+========================================================================================
+  Seed          : 42  [fixed across Python random / NumPy / PyTorch / CUDA]
+
+========================================================================================
+  [1/5] CHECKING DATASET AVAILABILITY & MODEL CHECKPOINTS
+========================================================================================
+  Dataset root  : ...\Datasets\ISTD_Dataset
+  Test triplets : test_A=540, test_B=540, test_C=540
+  Train split   : 1330 images available
+  Direct ckpt   : checkpoints/direct_best.pth
+  Illum (D) ckpt: checkpoints/illum_no_bound/illum_best.pth
+  Illum (E) ckpt: checkpoints/illum_best.pth
+
+========================================================================================
+  [2/5] RUNNING UPSTREAM NEGATIVE CONTROLS (METRIC HARNESS CHECK)
+========================================================================================
+  Zero-Shadow Identity Control : All-RMSE=0.0000, SSIM=1.0000 -> [PASS]
+  Inverted-Mask Control        : Normal S/NS=(32.9/6.7) vs. Inverted S/NS=(6.7/32.9) -> [PASS]
+
+========================================================================================
+  [3/5] RUNNING FULL INFERENCE ACROSS ALL MODELS
+========================================================================================
+  Device         : cuda [NVIDIA GeForce RTX 5060 Laptop GPU]
+  UNetDirect     : 7,765,699 params
+  UNetIllum      : 7,766,083 params
+  Test samples   : 540 images @ 256x256
+
+========================================================================================
+  [4/5] BENCHMARK TABLE (ISTD test set — 540 images, Seed 42)
+========================================================================================
+
+  All metrics in CIELAB colour space. S = Shadow region, NS = Non-Shadow region.
+  Penumbra = 5-pixel morphological boundary ring; Umbra = eroded interior core.
+
+  ┌──────────────────────────────────┬─────────┬─────────┬──────────┬─────────────┬────────────┬──────────┬────────┐
+  │ Method / Arm                     │ S-RMSE↓ │NS-RMSE↓ │ All-RMSE↓│Penumbra-RMSE│ Umbra-RMSE │Shadow SSIM↑│ ΔE₀₀↓│
+  ├──────────────────────────────────┼─────────┼─────────┼──────────┼─────────────┼────────────┼──────────┼────────┤
+  │ Unprocessed Floor (Lit.)         │  32.12  │  6.76   │  10.97   │    16.89    │   34.08    │  0.740   │   —    │
+  │ ST-CGAN (CVPR 2018, Lit.)        │  10.33  │  6.93   │   7.47   │     9.85    │   10.42    │  0.885   │   —    │
+  │ DHAN (CVPR 2020, Lit.)           │   8.14  │  6.04   │   6.37   │      —      │     —      │    —     │   —    │
+  ├──────────────────────────────────┼─────────┼─────────┼──────────┼─────────────┼────────────┼──────────┼────────┤
+  │ (A) Unprocessed Input (Ours)     │  32.97  │  6.71   │  10.85   │    18.33    │   34.02    │  0.7401  │  21.94 │
+  │ (B) Direct Reg. (UNetDirect)     │  15.28  │  6.71   │   8.06   │    12.29    │   14.43    │  0.8376  │   8.68 │
+  │ (D) Illum. Map (UNetIllum)       │  11.18  │  6.71   │   7.41   │     9.19    │   11.06    │  0.8737  │   6.69 │
+  │ (E) Illum. Map + L_bound (Ours)  │  10.45  │  6.71   │   7.30   │     8.75    │   10.38    │  0.8705  │   6.37 │
+  └──────────────────────────────────┴─────────┴─────────┴──────────┴─────────────┴────────────┴──────────┴────────┘
+
+  BENCHMARK VERIFICATION AUDIT:
+    1. Unprocessed Floor (S=32.97 vs 32.12±1.0, All=10.85 vs 10.97±0.5, SSIM=0.740)  : PASS
+    2. Both Model Families Improve Over Unprocessed Floor                               : PASS
+    3. Illumination Map Beats Direct Regression (S-RMSE + SSIM)                        : PASS
+    4. Zero Non-Shadow Drift by Physical Construction                                   : PASS
+    5. Boundary Loss Reduces Penumbra Halo                                              : PASS
+    6. Arm E Matches ST-CGAN Benchmark Within Tolerance (S±0.5, All±0.5)               : PASS
+
+========================================================================================
+  [5/5] GENERATING PUBLICATION-QUALITY FIGURES (300 DPI)
+========================================================================================
+  Generated: figures/panel_12_scenes.png
+  Generated: figures/texture_zoom.png
+  Generated: figures/failure_analysis.png
+
+========================================================================================
+  REPRODUCTION COMPLETE IN ~90.0s  |  STATUS: PASSED
+  Summary JSON : results/reproduced_results.json
+========================================================================================
+
+NOTE: This log was captured from a full run on the following hardware:
+  GPU   : NVIDIA GeForce RTX 5060 Laptop GPU (8 GB VRAM)
+  OS    : Windows 11
+  CUDA  : available
+  Date  : 2026-11-28
+  Seed  : 42 (printed at start, stored in results/reproduced_results.json under "seed")

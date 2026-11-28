@@ -26,7 +26,7 @@ Cast shadows in outdoor natural scenes degrade downstream vision tasks and hide 
 
 ### Model Checkpoints (Not Stored in Git)
 Because `UNetIllum` checkpoints exceed GitHub's 100 MB file limit (~153 MB each), checkpoints are excluded from Git via `.gitignore`.
-- **Checkpoint Download Link:** `https://drive.google.com/drive/folders/1EIa1bwqrEKIQqxY2hUtV2gU_hrsi8ZgY?usp=sharing`
+- **Checkpoint Download Link:** [Google Drive — Checkpoints Folder](https://drive.google.com/drive/folders/1EIa1bwqrEKIQqxY2hUtV2gU_hrsi8ZgY?usp=sharing)
 - Place downloaded checkpoints at:
   - `checkpoints/direct_best.pth` (Arm B — Direct Regression, ~51 MB)
   - `checkpoints/illum_no_bound/illum_best.pth` (Arm D — Illumination Map, ~153 MB)
@@ -99,7 +99,11 @@ All metrics are computed in CIELAB color space (S = Shadow, NS = Non-Shadow, Pen
 │       ├── unet_direct.py              # UNetDirect architecture
 │       └── unet_illum.py               # UNetIllum physical relighting architecture
 ├── figures/                            # Generated 300 DPI figures
-├── results/                            # Committed JSON logs & metrics
+├── results/                            # Committed JSON logs, metrics & run logs
+│   ├── logs/                           # run_all.log (representative console output) & training notes
+│   ├── ablation_study/                 # ablation_results.json (5-arm ablation)
+│   ├── failure_analysis_metrics.json   # 4-category failure mode metrics
+│   └── reproduced_results.json         # Full 540-image benchmark metrics (seed=42)
 ├── evaluate_floor.py                   # Gate 1 floor & negative controls
 ├── evaluate_baseline.py                # Gate 2 baseline evaluation
 ├── run_ablation_study.py               # Gate 3 5-arm ablation study
