@@ -26,7 +26,7 @@ Cast shadows in outdoor natural scenes degrade downstream vision tasks and hide 
 
 ### Model Checkpoints (Not Stored in Git)
 Because `UNetIllum` checkpoints exceed GitHub's 100 MB file limit (~153 MB each), checkpoints are excluded from Git via `.gitignore`.
-- **Checkpoint Download Link:** `[ADD YOUR GOOGLE DRIVE / ONEDRIVE CHECKPOINTS LINK HERE]`
+- **Checkpoint Download Link:** `https://drive.google.com/drive/folders/1EIa1bwqrEKIQqxY2hUtV2gU_hrsi8ZgY?usp=sharing`
 - Place downloaded checkpoints at:
   - `checkpoints/direct_best.pth` (Arm B — Direct Regression, ~51 MB)
   - `checkpoints/illum_no_bound/illum_best.pth` (Arm D — Illumination Map, ~153 MB)
